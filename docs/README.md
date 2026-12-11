@@ -12,3 +12,6 @@ npm run dev
 ```
 
 To build it, run `npm run build`. The result is in `dist/`.
+
+Read [Writing documentation](src/content/docs/develop/writing-docs.md) before adding or
+changing pages.

@@ -31,6 +31,12 @@ export default defineConfig({
 				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
 			plugins: [starlightLinksValidator()],
+			sidebar: [
+				{
+					label: 'Developers',
+					items: [{ label: 'Writing documentation', slug: 'develop/writing-docs' }],
+				},
+			],
 		}),
 	],
 });
