@@ -27,6 +27,9 @@ export default defineConfig({
 			favicon: '/favicon.svg',
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/chaoss/grimoirelab' }],
 			editLink: { baseUrl: 'https://github.com/chaoss/grimoirelab/edit/2.x/docs/' },
+			components: {
+				ThemeSelect: './src/components/ThemeSelect.astro',
+			},
 			plugins: [starlightLinksValidator()],
 		}),
 	],
