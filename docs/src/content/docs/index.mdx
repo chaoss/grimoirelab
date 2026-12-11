@@ -1,0 +1,67 @@
+---
+title: GrimoireLab
+description: GrimoireLab is an open source data platform for analytics and insights about software development processes.
+template: splash
+editUrl: false
+hero:
+  tagline: GrimoireLab is an open source data platform for analytics and insights about software development processes.
+  image:
+    file: ../../assets/grimoirelab-logo.svg
+  actions:
+    - text: GrimoireLab on GitHub
+      link: https://github.com/chaoss/grimoirelab
+      icon: external
+      variant: primary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+:::caution[GrimoireLab 2.0 is under development]
+This documentation covers GrimoireLab 2.x, which is still in alpha. Features and
+interfaces may change before the final release.
+:::
+
+## What GrimoireLab does
+
+<CardGrid>
+	<Card title="Collects data" icon="download">
+		Retrieves data from git repositories, issue trackers, code review systems, mailing
+		lists, chats and other tools used to build software. It supports more than 30 data
+		sources.
+	</Card>
+	<Card title="Turns activity into events" icon="list-format">
+		Converts the data from each source into events, such as a commit, a review or a
+		reply, using a common format for all sources.
+	</Card>
+	<Card title="Connects identities" icon="puzzle">
+		Merges the identities a person uses in different tools into a single profile and
+		tracks their affiliations to organizations over time.
+	</Card>
+	<Card title="Makes data available" icon="magnifier">
+		Stores events in OpenSearch, ready to be explored with dashboards or analyzed with
+		your own tools.
+	</Card>
+</CardGrid>
+
+## Who it is for
+
+<CardGrid>
+	<Card title="Maintainers">
+		Follow the health and activity of your projects: contributions, response times and
+		the people who keep them going.
+	</Card>
+	<Card title="Security teams">
+		Understand who contributes to the software you depend on and how actively it is
+		maintained.
+	</Card>
+	<Card title="Community managers">
+		Measure community growth, onboarding of newcomers and the organizations that
+		participate.
+	</Card>
+	<Card title="Researchers">
+		Build reproducible datasets about software development from public data sources.
+	</Card>
+</CardGrid>
+
+GrimoireLab is free, open source software and part of the
+[CHAOSS](https://chaoss.community) project of the Linux Foundation.
