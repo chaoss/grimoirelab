@@ -4,7 +4,7 @@ Source of the GrimoireLab documentation site, built with
 [Starlight](https://starlight.astro.build) and published at
 <https://grimoirelab.org>.
 
-You need Node.js 24 or later. To preview the site:
+You need Node.js 24 or later and Python 3. To preview the site:
 
 ```sh
 npm ci

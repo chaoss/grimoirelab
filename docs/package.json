@@ -9,8 +9,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "collect": "python3 scripts/collect.py",
+    "dev": "npm run collect && astro dev",
+    "build": "npm run collect && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
