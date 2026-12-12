@@ -1,0 +1,79 @@
+/*
+ * GrimoireLab theme: the navy and amber of the logo, with Inter for text
+ * and JetBrains Mono for code. Used by the documentation and by the home
+ * page.
+ */
+
+:root {
+	--sl-font: 'Inter Variable';
+	--sl-font-mono: 'JetBrains Mono Variable';
+
+	--gl-amber: #ffbc26;
+	--gl-amber-hover: #ffcb57;
+	--gl-on-amber: #081824;
+}
+
+/* Dark theme, the default */
+:root,
+::backdrop {
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #e8eef3;
+	--sl-color-gray-2: #c3d0da;
+	--sl-color-gray-3: #8ba1b3;
+	--sl-color-gray-4: #4c677d;
+	--sl-color-gray-5: #1d3a50;
+	--sl-color-gray-6: #0e2435;
+	--sl-color-black: #081824;
+
+	--sl-color-accent-low: #3b2c05;
+	--sl-color-accent: #ffbc26;
+	--sl-color-accent-high: #ffd56e;
+
+	--gl-surface: var(--sl-color-gray-6);
+	--gl-hero-glow: rgb(0 55 86 / 0.75);
+}
+
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+	--sl-color-white: #0a1d2b;
+	--sl-color-gray-1: #14293a;
+	--sl-color-gray-2: #2c4357;
+	--sl-color-gray-3: #4e6579;
+	--sl-color-gray-4: #8397a8;
+	--sl-color-gray-5: #c5d1db;
+	--sl-color-gray-6: #e8eef3;
+	--sl-color-gray-7: #f4f7fa;
+	--sl-color-black: #ffffff;
+
+	--sl-color-accent-low: #d9ecf8;
+	--sl-color-accent: #00639a;
+	--sl-color-accent-high: #003756;
+
+	--gl-surface: var(--sl-color-gray-7);
+	--gl-hero-glow: rgb(0 99 154 / 0.12);
+}
+
+/* Headings and buttons */
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.02em;
+}
+
+.sl-link-button {
+	border-radius: 0.5rem;
+	font-weight: 600;
+}
+
+.sl-link-button.primary {
+	background-color: var(--gl-amber);
+	border-color: var(--gl-amber);
+	color: var(--gl-on-amber);
+}
+
+.sl-link-button.primary:hover {
+	background-color: var(--gl-amber-hover);
+	border-color: var(--gl-amber-hover);
+	color: var(--gl-on-amber);
+}

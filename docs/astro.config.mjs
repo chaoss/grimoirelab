@@ -25,6 +25,11 @@ export default defineConfig({
 				'GrimoireLab is an open source data platform for analytics and insights about software development processes.',
 			logo: { src: './src/assets/grimoirelab-logo.svg' },
 			favicon: '/favicon.svg',
+			customCss: [
+				'@fontsource-variable/inter',
+				'@fontsource-variable/jetbrains-mono',
+				'./src/styles/theme.css',
+			],
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/chaoss/grimoirelab' }],
 			editLink: { baseUrl: 'https://github.com/chaoss/grimoirelab/edit/2.x/docs/' },
 			components: {
