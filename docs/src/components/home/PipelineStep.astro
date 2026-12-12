@@ -1,0 +1,68 @@
+---
+// One step of a `Pipeline`: what happens and the component that does it.
+interface Props {
+	title: string;
+	component: string;
+}
+
+const { title, component } = Astro.props;
+---
+
+<li class="step">
+	<div class="head">
+		<span class="number" aria-hidden="true"></span>
+		<span class="component">{component}</span>
+	</div>
+	<h3>{title}</h3>
+	<div class="text"><slot /></div>
+</li>
+
+<style>
+	.step {
+		counter-increment: step;
+		padding: 1.25rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 0.75rem;
+		background-color: var(--gl-surface);
+	}
+
+	.head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 1rem;
+	}
+
+	.number::before {
+		content: counter(step, decimal-leading-zero);
+	}
+
+	.number {
+		font-family: var(--__sl-font-mono);
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		color: var(--sl-color-text-accent);
+	}
+
+	.component {
+		padding: 0.125rem 0.5rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 999rem;
+		font-family: var(--__sl-font-mono);
+		font-size: var(--sl-text-2xs);
+		color: var(--sl-color-gray-3);
+	}
+
+	h3 {
+		margin-bottom: 0.5rem;
+		font-size: var(--sl-text-lg);
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+
+	.text {
+		font-size: var(--sl-text-sm);
+		line-height: 1.6;
+		color: var(--sl-color-gray-2);
+	}
+</style>

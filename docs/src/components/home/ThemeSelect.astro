@@ -1,0 +1,130 @@
+---
+// Theme selector of the home page. It works like the selector of the
+// documentation and shares its setting, so the theme chosen on one side
+// is also used on the other.
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<gl-theme-select>
+	<label>
+		<span class="sr-only">Select theme</span>
+		<Icon name="moon" class="theme-icon icon-dark" />
+		<Icon name="sun" class="theme-icon icon-light" />
+		<Icon name="laptop" class="theme-icon icon-auto" />
+		<select>
+			<option value="dark">Dark</option>
+			<option value="light">Light</option>
+			<option value="auto" selected>Auto</option>
+		</select>
+		<Icon name="down-caret" class="caret" />
+	</label>
+</gl-theme-select>
+
+{/* Inlined so the selector shows the stored theme as soon as the page loads */}
+<script
+	is:inline
+	set:html={`(() => {
+		const theme = localStorage.getItem('starlight-theme');
+		if (theme) document.querySelectorAll('gl-theme-select select').forEach((s) => { s.value = theme; });
+	})();`}
+/>
+
+<script>
+	type Theme = 'auto' | 'dark' | 'light';
+
+	// Same key and values as the selector of the documentation
+	const storageKey = 'starlight-theme';
+
+	const parseTheme = (theme: unknown): Theme =>
+		theme === 'dark' || theme === 'light' ? theme : 'auto';
+
+	const loadTheme = (): Theme => parseTheme(localStorage.getItem(storageKey));
+
+	const systemTheme = (): Theme =>
+		matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+	function applyTheme(theme: Theme): void {
+		document.querySelectorAll<HTMLSelectElement>('gl-theme-select select').forEach((select) => {
+			select.value = theme;
+		});
+		document.documentElement.dataset.theme = theme === 'auto' ? systemTheme() : theme;
+		localStorage.setItem(storageKey, theme === 'auto' ? '' : theme);
+	}
+
+	// In auto mode, follow the changes of the system theme
+	matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+		if (loadTheme() === 'auto') applyTheme('auto');
+	});
+
+	class ThemeSelect extends HTMLElement {
+		constructor() {
+			super();
+			applyTheme(loadTheme());
+			this.querySelector('select')?.addEventListener('change', (event) => {
+				if (event.currentTarget instanceof HTMLSelectElement) {
+					applyTheme(parseTheme(event.currentTarget.value));
+				}
+			});
+		}
+	}
+
+	customElements.define('gl-theme-select', ThemeSelect);
+</script>
+
+<style>
+	label {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		color: var(--sl-color-gray-2);
+		cursor: pointer;
+	}
+
+	label:hover {
+		color: var(--sl-color-white);
+	}
+
+	select {
+		appearance: none;
+		padding: 0 1.25rem 0 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	select option {
+		background-color: var(--sl-color-black);
+		color: var(--sl-color-gray-2);
+	}
+
+	label :global(.theme-icon) {
+		flex-shrink: 0;
+	}
+
+	label :global(.caret) {
+		position: absolute;
+		right: 0;
+		pointer-events: none;
+	}
+
+	/* Show only the icon of the selected theme */
+	gl-theme-select:has(option[value='dark']:not(:checked)) :global(.icon-dark),
+	gl-theme-select:has(option[value='light']:not(:checked)) :global(.icon-light),
+	gl-theme-select:has(option[value='auto']:not(:checked)) :global(.icon-auto) {
+		display: none;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+</style>
