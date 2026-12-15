@@ -24,7 +24,7 @@ services:
 
     grimoirelab_core:
       restart: on-failure:3
-      image: grimoirelab/grimoirelab:2.x
+      image: grimoirelab/grimoirelab:${GRIMOIRELAB_IMAGE_TAG:-2.x}
       environment:
         GRIMOIRELAB_DB_HOST: mariadb
         GRIMOIRELAB_DB_PORT: 3306
@@ -50,7 +50,7 @@ services:
 
     grimoirelab_core_eventizers:
       restart: on-failure:3
-      image: grimoirelab/grimoirelab:2.x
+      image: grimoirelab/grimoirelab:${GRIMOIRELAB_IMAGE_TAG:-2.x}
       environment:
         GRIMOIRELAB_DB_HOST: mariadb
         GRIMOIRELAB_DB_PORT: 3306
@@ -69,7 +69,7 @@ services:
 
     grimoirelab_core_archivists:
       restart: on-failure:3
-      image: grimoirelab/grimoirelab:2.x
+      image: grimoirelab/grimoirelab:${GRIMOIRELAB_IMAGE_TAG:-2.x}
       environment:
         GRIMOIRELAB_DB_HOST: mariadb
         GRIMOIRELAB_DB_PORT: 3306
@@ -93,7 +93,7 @@ services:
 
     grimoirelab_core_ushers:
         restart: on-failure:3
-        image: grimoirelab/grimoirelab:2.x
+        image: grimoirelab/grimoirelab:${GRIMOIRELAB_IMAGE_TAG:-2.x}
         environment:
           GRIMOIRELAB_DB_HOST: mariadb
           GRIMOIRELAB_DB_PORT: 3306
@@ -112,7 +112,7 @@ services:
 
     grimoirelab_core_sortinghat_workers:
       restart: on-failure:3
-      image: grimoirelab/grimoirelab:2.x
+      image: grimoirelab/grimoirelab:${GRIMOIRELAB_IMAGE_TAG:-2.x}
       environment:
         GRIMOIRELAB_DB_HOST: mariadb
         GRIMOIRELAB_DB_PORT: 3306
