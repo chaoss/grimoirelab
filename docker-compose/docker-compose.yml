@@ -36,8 +36,9 @@ services:
         GRIMOIRELAB_REDIS_PASSWORD: ""
         GRIMOIRELAB_SUPERUSER_USERNAME: admin
         GRIMOIRELAB_SUPERUSER_PASSWORD: admin
+        GRIMOIRELAB_HTTP_HOST: 0.0.0.0
       expose:
-        - "9314"
+        - "8000"
       volumes:
         - core-static:/core_static/
       depends_on:
@@ -45,7 +46,7 @@ services:
           condition: service_healthy
         valkey:
           condition: service_healthy
-      command: grimoirelab run server
+      command: grimoirelab run server --web
 
     grimoirelab_core_eventizers:
       restart: on-failure:3
@@ -163,7 +164,6 @@ services:
       image: nginx:latest
       volumes:
         - ../default-grimoirelab-settings/nginx.conf.template:/etc/nginx/templates/default.conf.template
-        - ../default-grimoirelab-settings/uwsgi_params:/etc/nginx/uwsgi_params
         - core-static:/grimoirelab_core:ro
       ports:
         - 8000:8000

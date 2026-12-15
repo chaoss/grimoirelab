@@ -1,6 +1,6 @@
 
 upstream grimoirelab_core {
-  server grimoirelab_core:9314;
+  server grimoirelab_core:8000;
 }
 server {
   include    mime.types;
@@ -10,12 +10,11 @@ server {
   server_name localhost nginx;
 
   location / {
-      include /etc/nginx/uwsgi_params;
-      uwsgi_pass grimoirelab_core;
-      uwsgi_param Host $host;
-      uwsgi_param X-Real-IP $remote_addr;
-      uwsgi_param X-Forwarded-For $proxy_add_x_forwarded_for;
-      uwsgi_param X-Forwarded-Proto $http_x_forwarded_proto;
+      proxy_pass http://grimoirelab_core;
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
   }
 
   location /static/ {
