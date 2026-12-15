@@ -95,6 +95,22 @@ To remove the containers and all the data:
 docker compose down -v
 ```
 
+## Running the latest code
+
+By default, the services run the latest release of GrimoireLab 2.x, the
+image `grimoirelab/grimoirelab:2.x`. To run the code that isn't released yet,
+build the image with the latest code, as explained in
+[the Docker images README](../docker/README.md), and set
+`GRIMOIRELAB_IMAGE_TAG` to its tag:
+
+```sh
+docker build -f ../docker/Dockerfile.dev -t grimoirelab/grimoirelab:dev ../docker
+GRIMOIRELAB_IMAGE_TAG=dev docker compose up -d
+```
+
+Set the variable every time you run `docker compose up`, or write
+`GRIMOIRELAB_IMAGE_TAG=dev` in a `.env` file in this folder.
+
 ## Development environment
 
 `docker-compose-development.yml` only runs the services GrimoireLab needs, so
