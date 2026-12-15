@@ -1,38 +1,76 @@
-# Docker image for GrimoireLab
+# Docker images for GrimoireLab
 
-## Intro
+This folder has the files to build the Docker images of GrimoireLab. An image
+has GrimoireLab and all its components installed, and runs the `grimoirelab`
+command by default.
 
-This docker image runs a container preinstalled with a certain release of
-GrimoireLab, including all libraries and programs.
+There are two images:
+
+- `Dockerfile` builds the image of a release, installing GrimoireLab from
+  PyPI. This is the image published on Docker Hub as
+  [`grimoirelab/grimoirelab`](https://hub.docker.com/r/grimoirelab/grimoirelab).
+- `Dockerfile.dev` builds an image with the latest code, installing the
+  components from the development branches of their repositories. Use it to
+  try changes that aren't released yet.
 
 ## Requirements
 
-* [Git](https://git-scm.com/)
-* [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/)
-* Recommended, 2CPUs, 8GB memory RAM, and 2GB SWAP (MacOS users can manage it 
-with [Docker client for Mac](https://hub.docker.com/editions/community/docker-ce-desktop-mac))
+- [Git](https://git-scm.com/)
+- [Docker Engine](https://docs.docker.com/engine/install/)
 
-## Build the image
+## Build the image of a release
 
-To produce the image, run the following command from the `docker` directory:
+Run this command from the `docker` folder. `GRIMOIRELAB_RELEASE` is the
+version of GrimoireLab to install:
+
+```sh
+docker build -f Dockerfile --build-arg GRIMOIRELAB_RELEASE=2.0.0-alpha.2 \
+    -t grimoirelab/grimoirelab:2.x .
 ```
-$ docker build -f Dockerfile -t grimoirelab/grimoirelab:dev .
+
+## Build the image with the latest code
+
+Run this command from the `docker` folder:
+
+```sh
+docker build -f Dockerfile.dev -t grimoirelab/grimoirelab:dev .
 ```
+
+Each component is installed from its `main` branch. To use another branch or
+tag of a component, set its build argument. For example, to build the
+`my-feature` branch of GrimoireLab core:
+
+```sh
+docker build -f Dockerfile.dev --build-arg GRIMOIRELAB_CORE_BRANCH=my-feature \
+    -t grimoirelab/grimoirelab:dev .
+```
+
+These are the build arguments:
+
+| Argument | Component |
+| --- | --- |
+| `GRIMOIRELAB_CORE_BRANCH` | [GrimoireLab core](https://github.com/chaoss/grimoirelab-core) |
+| `GRIMOIRELAB_CHRONICLER_BRANCH` | [Chronicler](https://github.com/chaoss/grimoirelab-chronicler) |
+| `GRIMOIRELAB_SORTINGHAT_BRANCH` | [SortingHat](https://github.com/chaoss/grimoirelab-sortinghat) |
+| `GRIMOIRELAB_PERCEVAL_BRANCH` | [Perceval](https://github.com/chaoss/grimoirelab-perceval) |
+| `GRIMOIRELAB_PERCEVAL_MOZILLA_BRANCH` | [Perceval for Mozilla](https://github.com/chaoss/grimoirelab-perceval-mozilla) |
+| `GRIMOIRELAB_PERCEVAL_OPNFV_BRANCH` | [Perceval for OPNFV](https://github.com/chaoss/grimoirelab-perceval-opnfv) |
+| `GRIMOIRELAB_PERCEVAL_PUPPET_BRANCH` | [Perceval for Puppet](https://github.com/chaoss/grimoirelab-perceval-puppet) |
+| `GRIMOIRELAB_PERCEVAL_WEBLATE_BRANCH` | [Perceval for Weblate](https://github.com/chaoss/grimoirelab-perceval-weblate) |
+| `GRIMOIRELAB_TOOLKIT_BRANCH` | [GrimoireLab toolkit](https://github.com/chaoss/grimoirelab-toolkit) |
+
+Docker caches the steps of a build. To get the latest code again, build the
+image with `--no-cache`.
 
 ## Run the image
 
-The easier way to start using the image is to use the provided 
-[docker-compose file](../docker-compose/).
+The easiest way to run GrimoireLab is with the
+[Docker Compose files](../docker-compose/). They run all the services
+GrimoireLab needs: MariaDB, Valkey, OpenSearch and the GrimoireLab services.
 
-It provides a simple way to run the GrimoireLab components, including the
-MariaDB database, a Valkey server, and the GrimoireLab core.
+You can also use the image to run a single command. For example, to fetch the
+commits of a Git repository with Perceval:
 
-Please, refer to that documentation for more information.
-
-Using this image with `docker run` is also possible, but it requires a bit more
-work and plenty of configuration.
-
-This could be useful for running some specific commands like `perceval`:
-```bash
-$ docker run --rm grimoirelab/grimoirelab:dev perceval git https://github.com/chaoss/grimoirelab.git
+```sh
+docker run --rm grimoirelab/grimoirelab:2.x perceval git https://github.com/chaoss/grimoirelab.git
 ```

@@ -1,0 +1,129 @@
+# Copyright (C) 2026 - now GrimoireLab developers
+# GPLv3 License
+#
+# Image with the latest code of GrimoireLab.
+#
+# Unlike `Dockerfile`, which installs a release from PyPI, this image
+# installs the components from the development branches of their
+# repositories. Use the build arguments to choose another branch or
+# tag of a component.
+
+ARG GRIMOIRELAB_CORE_BRANCH="main"
+
+#
+# Web interface of GrimoireLab core
+#
+# Packages on PyPI include the web interface already built, but the
+# repository only has its source code, so it's built here.
+#
+
+FROM node:22-slim AS ui
+
+ARG GRIMOIRELAB_CORE_BRANCH
+
+RUN apt-get update && \
+    apt-get -y install --no-install-recommends \
+        ca-certificates \
+        git \
+        && \
+    apt-get clean && \
+    find /var/lib/apt/lists -type f -delete
+
+RUN git clone --depth 1 --branch ${GRIMOIRELAB_CORE_BRANCH} \
+        https://github.com/chaoss/grimoirelab-core.git /src/grimoirelab-core
+
+WORKDIR /src/grimoirelab-core/ui
+
+# Cypress is only needed to run the tests of the UI
+ENV CYPRESS_INSTALL_BINARY=0
+
+# Remove the Node.js packages in the same step, so they aren't
+# copied to the image with the rest of the sources
+RUN yarn install --frozen-lockfile && \
+    yarn build && \
+    rm -rf node_modules
+
+#
+# GrimoireLab
+#
+
+FROM python:3.12-slim-trixie
+
+LABEL maintainer="Santiago Dueñas <sduenas@grimoirelab.org>"
+
+ARG GRIMOIRELAB_TOOLKIT_BRANCH="main"
+ARG GRIMOIRELAB_PERCEVAL_BRANCH="main"
+ARG GRIMOIRELAB_PERCEVAL_MOZILLA_BRANCH="main"
+ARG GRIMOIRELAB_PERCEVAL_OPNFV_BRANCH="main"
+ARG GRIMOIRELAB_PERCEVAL_PUPPET_BRANCH="main"
+ARG GRIMOIRELAB_PERCEVAL_WEBLATE_BRANCH="main"
+ARG GRIMOIRELAB_CHRONICLER_BRANCH="main"
+ARG GRIMOIRELAB_SORTINGHAT_BRANCH="main"
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV DEPLOY_USER=grimoirelab
+
+# Create a user and a group
+RUN groupadd -r $DEPLOY_USER && useradd -r -m -g $DEPLOY_USER $DEPLOY_USER
+
+# Install dependencies
+RUN apt-get update && \
+    apt-get -y install --no-install-recommends \
+        bash locales \
+        gcc \
+        git \
+        mariadb-client \
+        pkg-config \
+        libmariadb-dev-compat \
+        unzip curl wget sudo ssh \
+        && \
+    apt-get clean && \
+    find /var/lib/apt/lists -type f -delete
+
+RUN echo "${DEPLOY_USER} ALL=NOPASSWD: ALL" >> /etc/sudoers
+
+RUN sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen && \
+    echo 'LANG="en_US.UTF-8"'>/etc/default/locale && \
+    dpkg-reconfigure --frontend=noninteractive locales && \
+    update-locale LANG=en_US.UTF-8
+
+ENV LANG=en_US.UTF-8
+ENV LANGUAGE=en_US:en
+ENV LC_ALL=en_US.UTF-8
+ENV LANG=C.UTF-8
+
+# Install GrimoireLab and dependencies
+#
+# We use a virtual environment because it makes easier
+# to find the exact location of the packages installed
+# and where the static files are available.
+
+COPY --from=ui /src/grimoirelab-core /src/grimoirelab-core
+
+RUN python -m venv /opt/venv/ && \
+    . /opt/venv/bin/activate && \
+    pip install --no-cache-dir \
+        git+https://github.com/chaoss/grimoirelab-toolkit.git@${GRIMOIRELAB_TOOLKIT_BRANCH} \
+        git+https://github.com/chaoss/grimoirelab-perceval.git@${GRIMOIRELAB_PERCEVAL_BRANCH} \
+        git+https://github.com/chaoss/grimoirelab-perceval-mozilla.git@${GRIMOIRELAB_PERCEVAL_MOZILLA_BRANCH} \
+        git+https://github.com/chaoss/grimoirelab-perceval-opnfv.git@${GRIMOIRELAB_PERCEVAL_OPNFV_BRANCH} \
+        git+https://github.com/chaoss/grimoirelab-perceval-puppet.git@${GRIMOIRELAB_PERCEVAL_PUPPET_BRANCH} \
+        git+https://github.com/chaoss/grimoirelab-perceval-weblate.git@${GRIMOIRELAB_PERCEVAL_WEBLATE_BRANCH} \
+        git+https://github.com/chaoss/grimoirelab-chronicler.git@${GRIMOIRELAB_CHRONICLER_BRANCH} \
+        git+https://github.com/chaoss/grimoirelab-sortinghat.git@${GRIMOIRELAB_SORTINGHAT_BRANCH} \
+        /src/grimoirelab-core && \
+    rm -rf /src/grimoirelab-core && \
+    chown -R $DEPLOY_USER:$DEPLOY_USER /opt/venv
+
+# Make static files available in a known location
+RUN mkdir /opt/venv/lib/python3.12/site-packages/grimoirelab/core/static/
+RUN chown -R $DEPLOY_USER:$DEPLOY_USER /opt/venv/lib/python3.12/site-packages/grimoirelab/core/static/
+RUN ln -s /opt/venv/lib/python3.12/site-packages/grimoirelab/core/static/ /core_static
+
+COPY ./entrypoint.sh /usr/local/bin/
+RUN chmod 755 /usr/local/bin/entrypoint.sh
+
+USER ${DEPLOY_USER}
+
+ENTRYPOINT ["entrypoint.sh"]
+CMD ["grimoirelab"]
