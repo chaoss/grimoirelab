@@ -110,23 +110,24 @@ services:
             condition: service_healthy
         command: grimoirelab run ushers
 
-    sortinghat_worker:
-      image: grimoirelab/sortinghat-worker
+    grimoirelab_core_sortinghat_workers:
+      restart: on-failure:3
+      image: grimoirelab/grimoirelab:2.x
       environment:
-        SORTINGHAT_SECRET_KEY: secret
-        SORTINGHAT_DB_HOST: mariadb
-        SORTINGHAT_DB_PORT: 3306
-        SORTINGHAT_DB_DATABASE: core_db
-        SORTINGHAT_DB_USER: root
-        SORTINGHAT_DB_PASSWORD: ""
-        SORTINGHAT_REDIS_HOST: valkey
+        GRIMOIRELAB_DB_HOST: mariadb
+        GRIMOIRELAB_DB_PORT: 3306
+        GRIMOIRELAB_DB_DATABASE: core_db
+        GRIMOIRELAB_DB_USER: root
+        GRIMOIRELAB_DB_PASSWORD: ""
+        GRIMOIRELAB_REDIS_HOST: valkey
         GRIMOIRELAB_REDIS_PORT: 6379
-        SORTINGHAT_REDIS_PASSWORD: ""
+        GRIMOIRELAB_REDIS_PASSWORD: ""
       depends_on:
         mariadb:
           condition: service_healthy
         valkey:
           condition: service_healthy
+      command: grimoirelab run sortinghat-workers
 
     opensearch-node1:
       image: opensearchproject/opensearch:3
