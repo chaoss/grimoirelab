@@ -3,11 +3,15 @@ services:
     extends:
       file: ./docker-compose.yml
       service: mariadb
+    ports:
+      - 3306:3306
 
   valkey:
     extends:
       file: ./docker-compose.yml
       service: valkey
+    ports:
+      - 6379:6379
 
   opensearch-node1:
     extends:
@@ -18,3 +22,8 @@ services:
     extends:
       file: ./docker-compose.yml
       service: opensearch-dashboards
+
+volumes:
+  mariadb_data:
+  opensearch_data:
+  valkey_data:
