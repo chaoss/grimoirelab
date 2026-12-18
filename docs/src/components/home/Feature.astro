@@ -1,0 +1,53 @@
+---
+// Card with a short label, a title and a text. Put the cards inside a
+// `CardGrid`.
+interface Props {
+	label: string;
+	title: string;
+}
+
+const { label, title } = Astro.props;
+---
+
+<article class="feature not-content">
+	<p class="label">{label}</p>
+	<h3>{title}</h3>
+	<div class="text"><slot /></div>
+</article>
+
+<style>
+	.feature {
+		padding: 1.5rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 0.75rem;
+		background-color: var(--gl-surface);
+	}
+
+	.label {
+		margin-bottom: 0.75rem;
+		font-family: var(--__sl-font-mono);
+		font-size: var(--sl-text-2xs);
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--sl-color-text-accent);
+	}
+
+	h3 {
+		margin-bottom: 0.5rem;
+		font-size: var(--sl-text-xl);
+		font-weight: 600;
+		line-height: 1.3;
+		color: var(--sl-color-white);
+	}
+
+	.text {
+		font-size: var(--sl-text-sm);
+		line-height: 1.6;
+		color: var(--sl-color-gray-2);
+	}
+
+	.text :global(a) {
+		color: var(--sl-color-text-accent);
+	}
+</style>

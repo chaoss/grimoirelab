@@ -1,0 +1,20 @@
+---
+// Shows the version of GrimoireLab the documentation covers, next to
+// Starlight's theme selector.
+import { Badge } from '@astrojs/starlight/components';
+import Default from '@astrojs/starlight/components/ThemeSelect.astro';
+---
+
+<div class="header-items">
+	<Badge text="2.x development" variant="caution" />
+	<Default />
+</div>
+
+<style>
+	.header-items {
+		display: flex;
+		gap: 1rem;
+		align-items: center;
+		white-space: nowrap;
+	}
+</style>

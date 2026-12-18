@@ -1,0 +1,25 @@
+---
+// Steps of the GrimoireLab data pipeline, side by side on wide screens.
+// Add each step with a `PipelineStep`.
+---
+
+<ol class="pipeline not-content">
+	<slot />
+</ol>
+
+<style>
+	.pipeline {
+		display: grid;
+		gap: 1rem;
+		margin: 2rem 0 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+	}
+
+	@media (min-width: 50rem) {
+		.pipeline {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+</style>

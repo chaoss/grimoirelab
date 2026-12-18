@@ -1,0 +1,131 @@
+---
+// Grid of data sources with their icons. `icon` is the slug of a Simple
+// Icons icon (https://simpleicons.org) or, for sources without one, the
+// name of a Starlight icon. Brand icons are trademarks of their owners.
+//
+// `more` adds a last tile to say that there are other sources not listed.
+// With `href`, the tile links to that page.
+import { Icon } from '@astrojs/starlight/components';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+import * as simpleIcons from 'simple-icons';
+
+interface Source {
+	name: string;
+	icon: string;
+}
+
+interface More {
+	label: string;
+	href?: string;
+}
+
+interface Props {
+	sources: Source[];
+	more?: More;
+}
+
+const { sources, more } = Astro.props;
+
+function brandIcon(slug: string) {
+	const key = `si${slug.charAt(0).toUpperCase()}${slug.slice(1)}`;
+	return (simpleIcons as unknown as Record<string, { path: string } | undefined>)[key];
+}
+---
+
+<ul class="sources not-content">
+	{
+		sources.map(({ name, icon }) => {
+			const brand = brandIcon(icon);
+			return (
+				<li>
+					{brand ? (
+						<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<path d={brand.path} />
+						</svg>
+					) : (
+						<Icon name={icon as StarlightIcon} size="1.75rem" />
+					)}
+					<span>{name}</span>
+				</li>
+			);
+		})
+	}
+	{
+		more && (
+			<li class="more">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<path d="M12 5v14M5 12h14" />
+				</svg>
+				{more.href ? <a href={more.href}>{more.label}</a> : <span>{more.label}</span>}
+			</li>
+		)
+	}
+</ul>
+
+<style>
+	.sources {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+		gap: 0.75rem;
+		margin: 2rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.625rem;
+		padding: 1.125rem 0.5rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 0.75rem;
+		background-color: var(--gl-surface);
+		color: var(--sl-color-gray-2);
+		transition:
+			color 0.15s,
+			border-color 0.15s;
+	}
+
+	li:hover {
+		border-color: var(--sl-color-gray-4);
+		color: var(--sl-color-white);
+	}
+
+	.more {
+		position: relative;
+		border-style: dashed;
+		background-color: transparent;
+	}
+
+	svg {
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+
+	span,
+	a {
+		font-size: var(--sl-text-xs);
+		text-align: center;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* Make the whole tile clickable */
+	a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+</style>

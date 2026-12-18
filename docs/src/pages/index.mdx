@@ -1,0 +1,131 @@
+---
+layout: ../layouts/Landing.astro
+title: GrimoireLab
+description: GrimoireLab is an open source data platform for analytics and insights about software development processes.
+tagline: GrimoireLab is an open source data platform for analytics and insights about software development processes.
+notice: GrimoireLab 2.x is in alpha. Features and interfaces may change before the final release.
+actions:
+  - text: How it works
+    link: '#how-it-works'
+    icon: right-arrow
+  - text: GrimoireLab on GitHub
+    link: https://github.com/chaoss/grimoirelab
+    icon: external
+    variant: secondary
+---
+
+import Feature from '../components/home/Feature.astro';
+import Features from '../components/home/Features.astro';
+import Pipeline from '../components/home/Pipeline.astro';
+import PipelineStep from '../components/home/PipelineStep.astro';
+import SourceGrid from '../components/home/SourceGrid.astro';
+
+## How it works
+
+GrimoireLab is made of components that work together to turn the activity of your
+projects into data you can analyze.
+
+<Pipeline>
+	<PipelineStep title="Collect" component="Perceval">
+		Retrieves data from repositories, issue trackers, code review systems, mailing lists
+		and chats.
+	</PipelineStep>
+	<PipelineStep title="Turn into events" component="Chronicler">
+		Converts the data of each source into events, such as a commit, using a common format
+		based on CloudEvents.
+	</PipelineStep>
+	<PipelineStep title="Connect identities" component="SortingHat">
+		Merges the identities a person uses in different tools into one profile and tracks
+		their affiliations to organizations over time.
+	</PipelineStep>
+	<PipelineStep title="Analyze" component="OpenSearch">
+		Stores the events in OpenSearch, ready to be explored with dashboards or queried with
+		your own tools.
+	</PipelineStep>
+</Pipeline>
+
+## Data sources
+
+GrimoireLab collects data from more than 30 tools used to build software: code
+repositories, issue trackers, code review systems, mailing lists, chats, forums and more.
+
+<SourceGrid
+	sources={[
+		{ name: 'Git', icon: 'git' },
+		{ name: 'GitHub', icon: 'github' },
+		{ name: 'GitLab', icon: 'gitlab' },
+		{ name: 'Gerrit', icon: 'gerrit' },
+		{ name: 'Jira', icon: 'jira' },
+		{ name: 'Bugzilla', icon: 'list-format' },
+		{ name: 'Launchpad', icon: 'launchpad' },
+		{ name: 'Redmine', icon: 'redmine' },
+		{ name: 'Phabricator', icon: 'phabricator' },
+		{ name: 'Jenkins', icon: 'jenkins' },
+		{ name: 'Docker Hub', icon: 'docker' },
+		{ name: 'Slack', icon: 'slack' },
+		{ name: 'Mattermost', icon: 'mattermost' },
+		{ name: 'Rocket.Chat', icon: 'rocketdotchat' },
+		{ name: 'Gitter', icon: 'gitter' },
+		{ name: 'Telegram', icon: 'telegram' },
+		{ name: 'Discourse', icon: 'discourse' },
+		{ name: 'Stack Exchange', icon: 'stackexchange' },
+		{ name: 'Mailing lists', icon: 'email' },
+		{ name: 'MediaWiki', icon: 'open-book' },
+		{ name: 'Confluence', icon: 'confluence' },
+		{ name: 'Meetup', icon: 'meetup' },
+		{ name: 'Weblate', icon: 'weblate' },
+	]}
+	more={{ label: 'And more' }}
+/>
+
+## Who it is for
+
+<Features>
+	<Feature label="Maintainers" title="Who keeps your project going?">
+		Follow the health and activity of your projects: contributions, response times and the
+		people who keep them going.
+	</Feature>
+	<Feature label="Security teams" title="Is that dependency still maintained?">
+		Understand who contributes to the software you depend on and how actively it is
+		maintained.
+	</Feature>
+	<Feature label="Community managers" title="Are newcomers staying?">
+		Measure community growth, onboarding of newcomers and the organizations that
+		participate.
+	</Feature>
+	<Feature label="Researchers" title="Can others reproduce your study?">
+		Build reproducible datasets about software development from public data sources.
+	</Feature>
+</Features>
+
+## Open source
+
+GrimoireLab is developed in the open, by and for its community. Its code, its plans and
+its decisions are public, and anyone can take part.
+
+<Features>
+	<Feature label="License" title="Free to use, study and change">
+		GrimoireLab is free software, distributed under the
+		[GNU General Public License v3](https://github.com/chaoss/grimoirelab/blob/2.x/LICENSE).
+		You can run it for any purpose, see how it works, adapt it to your needs and share
+		your changes.
+	</Feature>
+	<Feature label="Governance" title="Part of CHAOSS">
+		GrimoireLab is part of [CHAOSS](https://chaoss.community), a Linux Foundation project
+		focused on the health of open source communities. Its maintainers are chosen for their
+		work on the project, following public
+		[governance rules](https://github.com/chaoss/grimoirelab/blob/2.x/GOVERNANCE.md).
+	</Feature>
+	<Feature label="Roadmap" title="Planned in the open">
+		The [roadmap](https://github.com/chaoss/grimoirelab/blob/2.x/ROADMAP.md) describes
+		where GrimoireLab is going and why. The work is tracked in public GitHub issues and
+		project boards, and the roadmap changes with the needs of the community.
+	</Feature>
+	<Feature label="Community" title="Join the conversation">
+		Ask questions and share ideas in the
+		[community channels](https://github.com/chaoss/grimoirelab/blob/2.x/CONTRIBUTING.md#how-can-i-communicate-with-the-grimoirelab-community),
+		or send your contributions on [GitHub](https://github.com/chaoss/grimoirelab).
+		Everyone is welcome, following the CHAOSS
+		[Code of Conduct](https://github.com/chaoss/.github/blob/main/CODE_OF_CONDUCT.md).
+	</Feature>
+</Features>

@@ -1,0 +1,355 @@
+---
+// Layout of the home page. It's not part of the documentation, so it has
+// its own compact menu instead of the documentation header and search.
+// The hero is set in the frontmatter of the page; the rest of the page is
+// its content.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/theme.css';
+import { Icon } from '@astrojs/starlight/components';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+import { Image } from 'astro:assets';
+import { siGithub } from 'simple-icons';
+import logo from '../assets/grimoirelab-logo.svg';
+import ThemeSelect from '../components/home/ThemeSelect.astro';
+
+interface Action {
+	text: string;
+	link: string;
+	icon?: StarlightIcon;
+	variant?: 'primary' | 'secondary';
+}
+
+interface Props {
+	frontmatter: {
+		title: string;
+		description: string;
+		tagline: string;
+		notice?: string;
+		actions?: Action[];
+	};
+}
+
+const { title, description, tagline, notice, actions = [] } = Astro.props.frontmatter;
+const base = import.meta.env.BASE_URL;
+const docsLink = `${base}develop/writing-docs/`;
+const githubLink = 'https://github.com/chaoss/grimoirelab';
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+		<link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<!-- Use the theme chosen in the documentation, or the one of the system -->
+		<script is:inline>
+			const stored = localStorage.getItem('starlight-theme');
+			const light = window.matchMedia('(prefers-color-scheme: light)').matches;
+			const theme = stored === 'light' || stored === 'dark' ? stored : light ? 'light' : 'dark';
+			document.documentElement.dataset.theme = theme;
+		</script>
+	</head>
+	<body>
+		<header class="nav">
+			<div class="container nav-inner">
+				<a class="brand" href={base}>
+					<img src={logo.src} width={logo.width} height={logo.height} alt="" />
+					<span>GrimoireLab</span>
+				</a>
+				<nav aria-label="Main">
+					<a href={docsLink}>Documentation</a>
+					<a class="github" href={githubLink} aria-label="GrimoireLab on GitHub">
+						<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<path d={siGithub.path} />
+						</svg>
+					</a>
+					<ThemeSelect />
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<section class="hero container">
+				<Image src={logo} alt="GrimoireLab logo" width={240} loading="eager" />
+				{notice && <p class="notice">{notice}</p>}
+				<h1>{title}</h1>
+				<p class="tagline">{tagline}</p>
+				{
+					actions.length > 0 && (
+						<div class="actions">
+							{actions.map(({ text, link, icon, variant = 'primary' }) => (
+								<a class:list={['button', variant]} href={link}>
+									{text}
+									{icon && <Icon name={icon} size="1.25rem" />}
+								</a>
+							))}
+						</div>
+					)
+				}
+			</section>
+
+			<div class="container content">
+				<slot />
+			</div>
+		</main>
+
+		<footer>
+			<div class="container footer-inner">
+				<p>
+					GrimoireLab is part of <a href="https://chaoss.community">CHAOSS</a>, a Linux Foundation
+					project.
+				</p>
+				<p>
+					Free software under the{' '}
+					<a href={`${githubLink}/blob/2.x/LICENSE`}>GNU General Public License v3</a>.
+				</p>
+			</div>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	/* Values the home page components share with the documentation */
+	:root {
+		--__sl-font-mono: var(--sl-font-mono), ui-monospace, monospace;
+		--sl-color-hairline-light: var(--sl-color-gray-5);
+		--sl-color-text-accent: var(--sl-color-accent-high);
+		--sl-text-2xs: 0.75rem;
+		--sl-text-xs: 0.8125rem;
+		--sl-text-sm: 0.875rem;
+		--sl-text-lg: 1.125rem;
+		--sl-text-xl: 1.25rem;
+	}
+
+	:root[data-theme='light'] {
+		--sl-color-hairline-light: var(--sl-color-gray-6);
+		--sl-color-text-accent: var(--sl-color-accent);
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	body {
+		margin: 0;
+		background-color: var(--sl-color-black);
+		color: var(--sl-color-gray-2);
+		font-family: var(--sl-font), system-ui, sans-serif;
+		font-size: 1rem;
+		line-height: 1.6;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin: 0;
+	}
+
+	a {
+		color: var(--sl-color-text-accent);
+	}
+
+	.container {
+		width: 100%;
+		max-width: 67.5rem;
+		margin-inline: auto;
+		padding-inline: 1.5rem;
+	}
+
+	/* Sections of the page, written in Markdown */
+
+	.content {
+		padding-bottom: 6rem;
+	}
+
+	.content h2 {
+		margin: 5rem 0 0.75rem;
+		font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1875rem);
+		font-weight: 600;
+		line-height: 1.2;
+		color: var(--sl-color-white);
+	}
+
+	.content h2 + p {
+		color: var(--sl-color-gray-2);
+	}
+</style>
+
+<style>
+	/* Menu */
+
+	.nav {
+		border-bottom: 1px solid var(--sl-color-hairline-light);
+		background-color: color-mix(in srgb, var(--sl-color-black) 85%, transparent);
+		backdrop-filter: blur(8px);
+		position: sticky;
+		top: 0;
+		z-index: 10;
+	}
+
+	.nav-inner {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		height: 3.5rem;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		font-size: var(--sl-text-lg);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--sl-color-white);
+		text-decoration: none;
+	}
+
+	.brand img {
+		width: auto;
+		height: 1.75rem;
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	nav a {
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		color: var(--sl-color-white);
+	}
+
+	.github svg {
+		display: block;
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+
+	/* Hero */
+
+	main {
+		position: relative;
+		isolation: isolate;
+	}
+
+	/* A soft navy glow behind the hero */
+	main::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: 42rem;
+		z-index: -1;
+		background: radial-gradient(ellipse 60% 70% at 50% 0%, var(--gl-hero-glow), transparent 70%);
+	}
+
+	.hero {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.25rem;
+		padding-block: clamp(3rem, 2rem + 6vmin, 6rem) 1rem;
+		text-align: center;
+	}
+
+	.hero img {
+		width: clamp(9rem, 6rem + 12vmin, 15rem);
+		height: auto;
+		margin-bottom: 0.5rem;
+	}
+
+	.notice {
+		padding: 0.25rem 0.875rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 999rem;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 1.5rem + 5vw, 4rem);
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		color: var(--sl-color-white);
+	}
+
+	.tagline {
+		max-width: 48ch;
+		font-size: clamp(1rem, 0.9rem + 0.6vw, 1.25rem);
+		color: var(--sl-color-gray-2);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1rem;
+		margin-top: 0.75rem;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.75rem 1.25rem;
+		border: 1px solid transparent;
+		border-radius: 0.5rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.button.primary {
+		background-color: var(--gl-amber);
+		border-color: var(--gl-amber);
+		color: var(--gl-on-amber);
+	}
+
+	.button.primary:hover {
+		background-color: var(--gl-amber-hover);
+		border-color: var(--gl-amber-hover);
+	}
+
+	.button.secondary {
+		border-color: var(--sl-color-gray-4);
+		color: var(--sl-color-white);
+	}
+
+	.button.secondary:hover {
+		border-color: var(--sl-color-gray-2);
+	}
+
+	/* Footer */
+
+	footer {
+		border-top: 1px solid var(--sl-color-hairline-light);
+	}
+
+	.footer-inner {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 2rem;
+		padding-block: 2rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+</style>
