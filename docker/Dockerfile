@@ -1,10 +1,10 @@
-# Copyright (C) 2016-2022 Bitergia
+# Copyright (C) 2016 - 2026 Bitergia
+# Copyright (C) 2026 - now GrimoireLab developers
 # GPLv3 License
 
-FROM python:3.12-slim-bullseye
+FROM python:3.12-slim-trixie
 
-LABEL maintainer="Santiago Dueñas <sduenas@bitergia.com>"
-
+LABEL maintainer="Santiago Dueñas <sduenas@grimoirelab.org>"
 ARG GRIMOIRELAB_RELEASE="2.0.0-alpha.2"
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -19,10 +19,10 @@ RUN apt-get update && \
     apt-get -y install --no-install-recommends \
         bash locales \
         gcc \
-        git git-core \
+        git \
         mariadb-client \
         pkg-config \
-        libmariadbclient-dev-compat \
+        libmariadb-dev-compat \
         unzip curl wget sudo ssh \
         && \
     apt-get clean && \
@@ -39,11 +39,6 @@ ENV LANG=en_US.UTF-8
 ENV LANGUAGE=en_US:en
 ENV LC_ALL=en_US.UTF-8
 ENV LANG=C.UTF-8
-
-ENV \
-    # Disable some unused uWSGI features, saving dependencies
-    # Thanks to https://stackoverflow.com/a/25260588/90297
-    UWSGI_PROFILE_OVERRIDE=ssl=false;xml=false;routing=false
 
 # Install GrimoireLab and dependencies
 #

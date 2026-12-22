@@ -24,7 +24,7 @@ services:
 
     grimoirelab_core:
       restart: on-failure:3
-      image: grimoirelab/grimoirelab:2.x
+      image: grimoirelab/grimoirelab:${GRIMOIRELAB_IMAGE_TAG:-2.x}
       environment:
         GRIMOIRELAB_DB_HOST: mariadb
         GRIMOIRELAB_DB_PORT: 3306
@@ -36,8 +36,9 @@ services:
         GRIMOIRELAB_REDIS_PASSWORD: ""
         GRIMOIRELAB_SUPERUSER_USERNAME: admin
         GRIMOIRELAB_SUPERUSER_PASSWORD: admin
+        GRIMOIRELAB_HTTP_HOST: 0.0.0.0
       expose:
-        - "9314"
+        - "8000"
       volumes:
         - core-static:/core_static/
       depends_on:
@@ -45,11 +46,11 @@ services:
           condition: service_healthy
         valkey:
           condition: service_healthy
-      command: grimoirelab run server
+      command: grimoirelab run server --web
 
     grimoirelab_core_eventizers:
       restart: on-failure:3
-      image: grimoirelab/grimoirelab:2.x
+      image: grimoirelab/grimoirelab:${GRIMOIRELAB_IMAGE_TAG:-2.x}
       environment:
         GRIMOIRELAB_DB_HOST: mariadb
         GRIMOIRELAB_DB_PORT: 3306
@@ -68,7 +69,7 @@ services:
 
     grimoirelab_core_archivists:
       restart: on-failure:3
-      image: grimoirelab/grimoirelab:2.x
+      image: grimoirelab/grimoirelab:${GRIMOIRELAB_IMAGE_TAG:-2.x}
       environment:
         GRIMOIRELAB_DB_HOST: mariadb
         GRIMOIRELAB_DB_PORT: 3306
@@ -92,7 +93,7 @@ services:
 
     grimoirelab_core_ushers:
         restart: on-failure:3
-        image: grimoirelab/grimoirelab:2.x
+        image: grimoirelab/grimoirelab:${GRIMOIRELAB_IMAGE_TAG:-2.x}
         environment:
           GRIMOIRELAB_DB_HOST: mariadb
           GRIMOIRELAB_DB_PORT: 3306
@@ -109,6 +110,28 @@ services:
             condition: service_healthy
         command: grimoirelab run ushers
 
+    grimoirelab_core_sortinghat_workers:
+      restart: on-failure:3
+      image: grimoirelab/grimoirelab:${GRIMOIRELAB_IMAGE_TAG:-2.x}
+      environment:
+        GRIMOIRELAB_DB_HOST: mariadb
+        GRIMOIRELAB_DB_PORT: 3306
+        GRIMOIRELAB_DB_DATABASE: core_db
+        GRIMOIRELAB_DB_USER: root
+        GRIMOIRELAB_DB_PASSWORD: ""
+        GRIMOIRELAB_REDIS_HOST: valkey
+        GRIMOIRELAB_REDIS_PORT: 6379
+        GRIMOIRELAB_REDIS_PASSWORD: ""
+      depends_on:
+        mariadb:
+          condition: service_healthy
+        valkey:
+          condition: service_healthy
+      command: grimoirelab run sortinghat-workers
+
+    # Runs the jobs started from the Identities section of the web
+    # interface, such as recommendations. GrimoireLab workers can't
+    # run them yet.
     sortinghat_worker:
       image: grimoirelab/sortinghat-worker
       environment:
@@ -119,7 +142,7 @@ services:
         SORTINGHAT_DB_USER: root
         SORTINGHAT_DB_PASSWORD: ""
         SORTINGHAT_REDIS_HOST: valkey
-        GRIMOIRELAB_REDIS_PORT: 6379
+        SORTINGHAT_REDIS_PORT: 6379
         SORTINGHAT_REDIS_PASSWORD: ""
       depends_on:
         mariadb:
@@ -163,7 +186,6 @@ services:
       image: nginx:latest
       volumes:
         - ../default-grimoirelab-settings/nginx.conf.template:/etc/nginx/templates/default.conf.template
-        - ../default-grimoirelab-settings/uwsgi_params:/etc/nginx/uwsgi_params
         - core-static:/grimoirelab_core:ro
       ports:
         - 8000:8000

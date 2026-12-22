@@ -1,116 +1,131 @@
-# Running GrimoireLab with docker-compose
+# Running GrimoireLab with Docker Compose
 
-This folder host configuration files to run GrimoireLab using 
-[docker-compose](https://docs.docker.com/compose/), one of the 
-easiest way to get started with GrimoireLab.
+This folder has the files to run GrimoireLab with
+[Docker Compose](https://docs.docker.com/compose/), the easiest way to try
+GrimoireLab on your own computer.
 
-# Requirements
+## Requirements
 
-* A [Git](https://git-scm.com/) client
-* [Docker Engine](https://docs.docker.com/install/) and [Docker Compose](https://docs.docker.com/compose/install/)
-* Recommended, at least, 2CPUs, 8GB memory RAM, and 2GB SWAP (MacOS users can manage it with [Docker client for Mac](https://hub.docker.com/editions/community/docker-ce-desktop-mac))
+- [Git](https://git-scm.com/)
+- [Docker Engine](https://docs.docker.com/engine/install/) with the
+  [Docker Compose](https://docs.docker.com/compose/install/) plugin
+- At least 2 CPUs and 8 GB of memory available for Docker
+- Free disk space: OpenSearch stops storing data when the disk is more
+  than 95% full
 
-For example, in one of my latest demos, I was using:
-```console
-root@qiskit-6fc71ea6:~# git --version
-git version 2.17.1
-root@qiskit-6fc71ea6:~# docker --version
-Docker version 19.03.1, build 74b1e89
-root@qiskit-6fc71ea6:~# docker-compose --version
-docker-compose version 1.22.0, build f46880fe
-root@qiskit-6fc71ea6:~# free
-              total        used        free      shared  buff/cache   available
-Mem:        8167996     3463652      128844        1440     4575500     4413328
-Swap:             0           0           0
-root@qiskit-6fc71ea6:~# du -hs /
-du: cannot access '/proc/2234/task/2234/fd/4': No such file or directory
-du: cannot access '/proc/2234/task/2234/fdinfo/4': No such file or directory
-du: cannot access '/proc/2234/fd/3': No such file or directory
-du: cannot access '/proc/2234/fdinfo/3': No such file or directory
-26G     /
-```
-**Note**: `free` and `du` are Linux utilities to display amount of free and used 
-memory in the system, and to estimate file space usage, respectively.
+OpenSearch needs a higher limit of memory map areas than the default one of
+most Linux systems. On Linux, run this command as `root`:
 
-You should ensure [enough virtual memory for OpenSearch](https://opensearch.org/docs/latest/install-and-configure/install-opensearch/index/#important-settings) 
-(one of GrimoireLab components). You can do it running the following command as `root` in Linux or as administrator user in MacOS:
-
-## Linux
-```console
+```sh
 sysctl -w vm.max_map_count=262144
 ```
 
-## Mac
-```
-$ screen ~/Library/Containers/com.docker.docker/Data/vms/0/tty
-(then run:) sysctl -w vm.max_map_count=262144
-```
+Docker Desktop, on macOS and Windows, already sets this limit.
 
-Remember also to assign proper resources to Docker through the UI. 8GB Memory and 2GB Swap should work.
+## Getting started
 
-![](./mac-docker-configuration.png)
+1. Clone the repository. GrimoireLab 2.x is in the `2.x` branch:
 
-# Getting started in 3 steps
+   ```sh
+   git clone -b 2.x https://github.com/chaoss/grimoirelab
+   ```
 
-1. Clone this project:
-```console
-git clone https://github.com/chaoss/grimoirelab
-```
+2. Go to the `docker-compose` folder and start the services:
 
-3. Access to [`docker-compose`](./) folder and deploy GrimoireLab running this command:
-```console
-cd grimoirelab/docker-compose
-docker-compose up -d
-```
+   ```sh
+   cd grimoirelab/docker-compose
+   docker compose up -d
+   ```
 
-If everything goes well, you could access to the tasks at `http://localhost:8000/`
-and see the status of the jobs.
+3. Open <http://localhost:8000> and sign in with the user `admin` and the
+   password `admin`.
 
-To manage contributors profile information with [SortingHat](https://github.com/chaoss/grimoirelab-sortinghat),
-go to `http://localhost:8000/identities/`. To get access:
-* User: `admin`
-* Pass: `admin`
+The first start takes a few minutes while Docker downloads the images and
+GrimoireLab creates its database.
 
-**Note**: you can change user and password in the `docker-compose.yml` file.
+You can change the user and the password with the variables
+`GRIMOIRELAB_SUPERUSER_USERNAME` and `GRIMOIRELAB_SUPERUSER_PASSWORD` of the
+`grimoirelab_core` service, in `docker-compose.yml`. They are only used the
+first time GrimoireLab starts.
 
+## Services
 
-## Using Docker Compose for Development
+| Service | Description |
+| --- | --- |
+| `grimoirelab_core` | GrimoireLab server: API and web interface |
+| `grimoirelab_core_eventizers` | Workers that fetch the data and turn it into events |
+| `grimoirelab_core_archivists` | Workers that store the events in OpenSearch |
+| `grimoirelab_core_ushers` | Workers that store the identities of the events in SortingHat |
+| `grimoirelab_core_sortinghat_workers` | Workers that run the identity management tasks scheduled by GrimoireLab |
+| `sortinghat_worker` | Worker that runs the identity management jobs started from the Identities section |
+| `mariadb` | Database of GrimoireLab and SortingHat |
+| `valkey` | Job queues and the stream of events |
+| `opensearch-node1` | Storage of the events |
+| `opensearch-dashboards` | Dashboards to explore the events |
+| `nginx` | Web server in front of GrimoireLab |
 
-To simplify the setup of the development environment, you can use the provided
-`docker-compose-development.yml` file. This file deploys the required services
-for running GrimoireLab in development mode.
+These are the addresses of the services you can open from your computer:
 
-By default, it includes:
+| Address | Service | User and password |
+| --- | --- | --- |
+| <http://localhost:8000> | GrimoireLab | `admin` / `admin` |
+| <http://localhost:5601> | OpenSearch Dashboards | `admin` / `GrimoireLab.1` |
+| <https://localhost:9200> | OpenSearch API | `admin` / `GrimoireLab.1` |
 
-- MariaDB running on port 3306
-- Valkey running on port 6379
-- OpenSearch running on port 9200
-- OpenSearch Dashboards running on port 5601
+These passwords are only meant for trying GrimoireLab on your own computer.
+Change them before running GrimoireLab anywhere else.
 
-To start the development environment, run the following command:
+## Stopping and restarting
 
-```  
-docker-compose -f docker-compose-development.yml up -d
-```
+To stop the services and start them again, keeping the data:
 
-
-## Common questions
-
-### How to stop and restart deployed software infrastructure?
-
-There might be 2 potential scenarios:
-
-1. If you want to do a simple configuration change and restart the platform:
-```console
-docker-compose restart
-```
-2. If you want to destroy current deployed configuration, and after some changes,
-start from fresh one:
-```console
-docker-compose down
-```
-and once they are *down*:
-```console
-docker-compose up -d
+```sh
+docker compose stop
+docker compose start
 ```
 
+To remove the containers, keeping the data:
+
+```sh
+docker compose down
+```
+
+To remove the containers and all the data:
+
+```sh
+docker compose down -v
+```
+
+## Running the latest code
+
+By default, the services run the latest release of GrimoireLab 2.x, the
+image `grimoirelab/grimoirelab:2.x`. To run the code that isn't released yet,
+build the image with the latest code, as explained in
+[the Docker images README](../docker/README.md), and set
+`GRIMOIRELAB_IMAGE_TAG` to its tag:
+
+```sh
+docker build -f ../docker/Dockerfile.dev -t grimoirelab/grimoirelab:dev ../docker
+GRIMOIRELAB_IMAGE_TAG=dev docker compose up -d
+```
+
+Set the variable every time you run `docker compose up`, or write
+`GRIMOIRELAB_IMAGE_TAG=dev` in a `.env` file in this folder.
+
+## Development environment
+
+`docker-compose-development.yml` only runs the services GrimoireLab needs, so
+you can run GrimoireLab itself from its source code:
+
+| Service | Port |
+| --- | --- |
+| MariaDB | 3306 |
+| Valkey | 6379 |
+| OpenSearch | 9200 |
+| OpenSearch Dashboards | 5601 |
+
+To start them, run:
+
+```sh
+docker compose -f docker-compose-development.yml up -d
+```
