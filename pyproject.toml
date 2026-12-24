@@ -36,7 +36,7 @@ classifiers = [
 'grimoirelab' = 'grimoirelab.grimoirelab:main'
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.11"
 
 grimoirelab-toolkit = {version = ">=1.2.10", allow-prereleases = true}
 perceval-mozilla = {version = ">=1.2.12", allow-prereleases = true}
