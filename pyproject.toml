@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "grimoirelab"
-version = "1.23.0"
+version = "2.0.0-rc.1"
 description = "Tool set for software development analytics"
 authors = [
     "GrimoireLab Developers"
@@ -38,19 +38,19 @@ classifiers = [
 [tool.poetry.dependencies]
 python = "^3.11"
 
-grimoirelab-toolkit = {version = ">=1.2.10", allow-prereleases = true}
-perceval-mozilla = {version = ">=1.2.12", allow-prereleases = true}
-perceval-opnfv = {version = ">=1.1.12", allow-prereleases = true}
-perceval-puppet = {version = ">=1.1.12", allow-prereleases = true}
-perceval-weblate = {version = ">=1.1.12", allow-prereleases = true}
-sortinghat = {version = ">=1.16.0", allow-prereleases = true}
-kidash = {version = ">=1.1.12", allow-prereleases = true}
-grimoirelab-panels = {version = ">=1.2.0", allow-prereleases = true}
-grimoire-elk = {version = ">=1.8.4", allow-prereleases = true}
-sirmordred = {version = ">=1.2.14", allow-prereleases = true}
-cereslib = {version = ">=1.1.12", allow-prereleases = true}
-graal = {version = ">=1.2.13", allow-prereleases = true}
-perceval = {version = ">=1.6.2", allow-prereleases = true}
+grimoirelab-toolkit = {version = ">=1.2.11rc2", allow-prereleases = true}
+perceval-mozilla = {version = ">=2.0.0rc1", allow-prereleases = true}
+perceval-opnfv = {version = ">=2.0.0rc1", allow-prereleases = true}
+perceval-puppet = {version = ">=2.0.0rc1", allow-prereleases = true}
+perceval-weblate = {version = ">=2.0.0rc1", allow-prereleases = true}
+sortinghat = {version = ">=2.0.0rc2", allow-prereleases = true}
+kidash = {version = ">=2.0.0rc1", allow-prereleases = true}
+grimoirelab-panels = {version = ">=2.0.0rc1", allow-prereleases = true}
+grimoire-elk = {version = ">=2.0.0rc1", allow-prereleases = true}
+sirmordred = {version = ">=2.0.0rc1", allow-prereleases = true}
+cereslib = {version = ">=2.0.0rc1", allow-prereleases = true}
+graal = {version = ">=2.0.0rc1", allow-prereleases = true}
+perceval = {version = ">=1.7.0rc2", allow-prereleases = true}
 
 [tool.poetry.group.dev.dependencies]
 
