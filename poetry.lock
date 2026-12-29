@@ -131,14 +131,14 @@ crt = ["awscrt (==0.38.3)"]
 
 [[package]]
 name = "cereslib"
-version = "1.1.13rc1"
+version = "1.1.13"
 description = "GrimoireLab: Unify, eventize and enrich information from Perceval"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "cereslib-1.1.13rc1-py3-none-any.whl", hash = "sha256:f0493ec1a9923cd3387f751465df7520fb63fb22fc644dbd3672553407ef259a"},
-    {file = "cereslib-1.1.13rc1.tar.gz", hash = "sha256:3c5e6f36bd8db231cabe24bd08a834e1605f4df885dde567df0f7fc483b717fd"},
+    {file = "cereslib-1.1.13-py3-none-any.whl", hash = "sha256:2ef62bfa0cd2b358dfecd7d5e5c8f4f1ac993ea3f9a8c0861c6a5c52c1bf0151"},
+    {file = "cereslib-1.1.13.tar.gz", hash = "sha256:3f0796253aec022e36ef7e8d8423921e10cd576f6bea305209869bc3e85dadf7"},
 ]
 
 [package.dependencies]
@@ -1185,14 +1185,14 @@ grpc = ["grpcio (>=1.59.0,<2.0.0)"]
 
 [[package]]
 name = "graal"
-version = "1.2.14rc1"
+version = "1.2.14"
 description = "A generic source code analyzer"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "graal-1.2.14rc1-py3-none-any.whl", hash = "sha256:cefd2854f2712393b350133db3b36ea6e8e9e4fc073e09082ba9ece009a30847"},
-    {file = "graal-1.2.14rc1.tar.gz", hash = "sha256:081a87706ab7de8bb84f058032be653d28ceaf4777350e09e747285a6d29044c"},
+    {file = "graal-1.2.14-py3-none-any.whl", hash = "sha256:9113a535eb6809452a4e30693ac003a88225e094fd69bf3b63e9f4f7d6bfb9c6"},
+    {file = "graal-1.2.14.tar.gz", hash = "sha256:f926584be59f75409691916f5ee7bbb3894e99c471a3941ee3dc6800bc15736f"},
 ]
 
 [package.dependencies]
@@ -1257,14 +1257,14 @@ test = ["coveralls", "django-filter (>=22.1)", "djangorestframework (>=3.6.3)", 
 
 [[package]]
 name = "graphql-core"
-version = "3.2.14"
+version = "3.2.15"
 description = "GraphQL implementation for Python, a port of GraphQL.js, the JavaScript reference implementation for GraphQL."
 optional = false
 python-versions = "<4,>=3.7"
 groups = ["main"]
 files = [
-    {file = "graphql_core-3.2.14-py3-none-any.whl", hash = "sha256:fb0eaaad81c558325f037a79dab7c6dd568cd17196030fb5c46fc4996948cc42"},
-    {file = "graphql_core-3.2.14.tar.gz", hash = "sha256:efec124d951f2997e8f28bb9f056d0a3b4b11dce720e2225723ec20fac570af5"},
+    {file = "graphql_core-3.2.15-py3-none-any.whl", hash = "sha256:22c0bf15a34d44ce3a1b09812f38c51fe22f486fe1f73798f085c0683c975c7a"},
+    {file = "graphql_core-3.2.15.tar.gz", hash = "sha256:36271bbb48ca9132adc8034958e4459b23a1b33e2993c94f88ba631cc8877c61"},
 ]
 
 [[package]]
@@ -1284,14 +1284,14 @@ graphql-core = ">=3.2,<3.3"
 
 [[package]]
 name = "grimoire-elk"
-version = "1.8.5rc1"
+version = "1.8.5"
 description = "GrimoireELK processes and stores software development data to ElasticSearch"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "grimoire_elk-1.8.5rc1-py3-none-any.whl", hash = "sha256:35fea7b6c0823c3b484f099bae971d812e10a25e17719bf597392fc80d931f59"},
-    {file = "grimoire_elk-1.8.5rc1.tar.gz", hash = "sha256:e76235eeab7e8203a6b4373c0bf6f8bc1499f1193101cd66fffbd4ad68003052"},
+    {file = "grimoire_elk-1.8.5-py3-none-any.whl", hash = "sha256:bd31c595b58ecb0de0e691f41fccd489a11e6788d214fea83721a944424dbc44"},
+    {file = "grimoire_elk-1.8.5.tar.gz", hash = "sha256:2441f7c2022a0da3e6f65514df6de872d6ec467683cbda1e312ca3e84a2be8dd"},
 ]
 
 [package.dependencies]
@@ -1313,26 +1313,26 @@ urllib3 = ">=1.26,<3"
 
 [[package]]
 name = "grimoirelab-panels"
-version = "1.2.1rc1"
+version = "1.2.1"
 description = "Panels and visualizations for GrimoireLab dashboards"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "grimoirelab_panels-1.2.1rc1-py3-none-any.whl", hash = "sha256:552421dbb755a0c987cdaaa12200671d3315beabb77b90417f9ff834a021ac92"},
-    {file = "grimoirelab_panels-1.2.1rc1.tar.gz", hash = "sha256:fee999d94d40332016089c8fdcec9f090fd8541a20f27da24472e8460d4c4e16"},
+    {file = "grimoirelab_panels-1.2.1-py3-none-any.whl", hash = "sha256:8a75bf67bb8c4cc50172c0dac6fc6e73aba6585368f6a38f4fff9c841d36eb7d"},
+    {file = "grimoirelab_panels-1.2.1.tar.gz", hash = "sha256:b37316f831168337e7cc5f9e2c4b9261ad6447becc2c9f2a003d6dac816153df"},
 ]
 
 [[package]]
 name = "grimoirelab-toolkit"
-version = "1.3.0rc1"
+version = "1.3.0"
 description = "Toolkit of common functions used across GrimoireLab"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "grimoirelab_toolkit-1.3.0rc1-py3-none-any.whl", hash = "sha256:13908ecd1c329a91025c77e7d787f7aadf54df606967d8248bda35418d201dd4"},
-    {file = "grimoirelab_toolkit-1.3.0rc1.tar.gz", hash = "sha256:d3d09f23a07411dff670307bec49badb55a5d28091a1e1e509d8f8336460ffe8"},
+    {file = "grimoirelab_toolkit-1.3.0-py3-none-any.whl", hash = "sha256:6f8b0e2e348dbe4cd2a459636c690f75500741e359f79ee1cde23be799b48653"},
+    {file = "grimoirelab_toolkit-1.3.0.tar.gz", hash = "sha256:88caab36995c526933c25d2446c026eda6ae0109edda9c43aaa006a6ce8c3ea7"},
 ]
 
 [package.dependencies]
@@ -1531,14 +1531,14 @@ files = [
 
 [[package]]
 name = "kidash"
-version = "1.1.13rc2"
+version = "1.1.13"
 description = "GrimoireLab script to manage Kibana dashboards from the command line"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "kidash-1.1.13rc2-py3-none-any.whl", hash = "sha256:9f1ff78819e13a8e1b6fd9f904706e0a683c1b0843da0b79657fc7e5a7172de8"},
-    {file = "kidash-1.1.13rc2.tar.gz", hash = "sha256:30f581a607fa029ef65c9d41e1b085f817edf50efe9ace1c5823c0fadf8e981b"},
+    {file = "kidash-1.1.13-py3-none-any.whl", hash = "sha256:b1602f49e2bd5d3f61395cfa9cb2705387315013866c91c3ecf4db07bc8436e5"},
+    {file = "kidash-1.1.13.tar.gz", hash = "sha256:06cc9cdccaef760219e716642995d17968f837a3d76085c60f6db241ebd51d04"},
 ]
 
 [package.dependencies]
@@ -2282,14 +2282,14 @@ test = ["pytest", "pytest-cov", "scipy"]
 
 [[package]]
 name = "perceval"
-version = "1.7.0rc3"
+version = "1.7.0"
 description = "Send Sir Perceval on a quest to fetch and gather data from software repositories."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "perceval-1.7.0rc3-py3-none-any.whl", hash = "sha256:49413c2a9a2d3fd0c6f0355449e537019bc9e7abc1aef437cc39c57627813909"},
-    {file = "perceval-1.7.0rc3.tar.gz", hash = "sha256:ed4bd6507d901a86d2989d73746e7d8013bc0e61169df87b76668bfd43b5d4d5"},
+    {file = "perceval-1.7.0-py3-none-any.whl", hash = "sha256:4fa9bdf5c6d06682fe58ea327a532cc796ec163ce7e44a90d7a1ecba2d216f7b"},
+    {file = "perceval-1.7.0.tar.gz", hash = "sha256:31fde2d75ee59b4b41592fc380d1fafe9bf4b3722adac1ddf19d861817866f2f"},
 ]
 
 [package.dependencies]
@@ -2307,14 +2307,14 @@ docs = ["furo (>=2023.3.27,<2024.0.0)", "myst-parser (>=1.0.0,<2.0.0)"]
 
 [[package]]
 name = "perceval-mozilla"
-version = "1.2.13rc1"
+version = "1.2.13"
 description = "Bundle of Perceval backends for Mozilla ecosystem."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "perceval_mozilla-1.2.13rc1-py3-none-any.whl", hash = "sha256:5785516fd2b81320615e951aa3f94687648d9599f2007f2e6b835e564747e8a9"},
-    {file = "perceval_mozilla-1.2.13rc1.tar.gz", hash = "sha256:c9dba9a2f3b8b24cb918c4a980e1876462105a621172c0d35acb6bb05447269a"},
+    {file = "perceval_mozilla-1.2.13-py3-none-any.whl", hash = "sha256:d67190010f5a583b2c7567f588d32bcdf10045c718e63c3dd958412c1a04cef8"},
+    {file = "perceval_mozilla-1.2.13.tar.gz", hash = "sha256:45201c856bf688d8fc31803edc22b3af924e9556b4380282600f9a6abb7e3c17"},
 ]
 
 [package.dependencies]
@@ -2324,14 +2324,14 @@ requests = ">=2.7.0,<3.0.0"
 
 [[package]]
 name = "perceval-opnfv"
-version = "1.1.13rc1"
+version = "1.1.13"
 description = "Bundle of Perceval backends for OPNFV ecosystem."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "perceval_opnfv-1.1.13rc1-py3-none-any.whl", hash = "sha256:170e9d5b6c7bd3bcb072ab74837201e0d4d10a2b101af5070cc649849dff3874"},
-    {file = "perceval_opnfv-1.1.13rc1.tar.gz", hash = "sha256:882f977dce91232426b1c8314001672b8a024d62e164e8f281ee7b13de487021"},
+    {file = "perceval_opnfv-1.1.13-py3-none-any.whl", hash = "sha256:7fd3c3e4afe62cb599fc374692a9ca858219b0dbf4384d576e8e62ed8360f509"},
+    {file = "perceval_opnfv-1.1.13.tar.gz", hash = "sha256:9430d0867a8efd290097b39b43758d767ac93d3242cc4154366284e6477571f0"},
 ]
 
 [package.dependencies]
@@ -2341,14 +2341,14 @@ requests = ">=2.7.0,<3.0.0"
 
 [[package]]
 name = "perceval-puppet"
-version = "1.1.13rc1"
+version = "1.1.13"
 description = "Bundle of Perceval backends for Puppet, Inc. ecosystem."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "perceval_puppet-1.1.13rc1-py3-none-any.whl", hash = "sha256:f451f6f0923c0c3d4fdbca3781d3456681364539a4a709bbc68f12eeab8be63c"},
-    {file = "perceval_puppet-1.1.13rc1.tar.gz", hash = "sha256:f2e63f959600ee3eee442e40debdf144906adbba06e95a8635b92eca23cf0a55"},
+    {file = "perceval_puppet-1.1.13-py3-none-any.whl", hash = "sha256:2fb63d5dc51ead27a1894da497f6c78267d3cda560883a4dee70f7aeb7c47c16"},
+    {file = "perceval_puppet-1.1.13.tar.gz", hash = "sha256:64baabbb7dd2a40fb1bcfd00a748a3e0c3533f509f9939a8ee8c149d9adaaaef"},
 ]
 
 [package.dependencies]
@@ -2358,14 +2358,14 @@ requests = ">=2.7.0,<3.0.0"
 
 [[package]]
 name = "perceval-weblate"
-version = "1.1.13rc1"
+version = "1.1.13"
 description = "Bundle of Perceval backends for Weblate."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "perceval_weblate-1.1.13rc1-py3-none-any.whl", hash = "sha256:3a6d7bd9d2474404e4bdf14177e7758c3e854a795f77511c5e06a2ee7cabde02"},
-    {file = "perceval_weblate-1.1.13rc1.tar.gz", hash = "sha256:9da9de017f028e29ca3c8d28cc62adf2e505ca5ea0ba2cf32a1038379c52d926"},
+    {file = "perceval_weblate-1.1.13-py3-none-any.whl", hash = "sha256:d907995bb04e3b5c79013c951ace6bc4cd01abf7c4d394b2829d2691eb480b14"},
+    {file = "perceval_weblate-1.1.13.tar.gz", hash = "sha256:c6d89fee34463f0e82093e8db0b70fecb9bdf6d79cc184f6f1bafdd157a4fd2d"},
 ]
 
 [package.dependencies]
@@ -2992,14 +2992,14 @@ websocket = ["websocket-client"]
 
 [[package]]
 name = "sirmordred"
-version = "1.2.15rc1"
+version = "1.2.15"
 description = "Drive GrimoireLab tools to produce a dashboard"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "sirmordred-1.2.15rc1-py3-none-any.whl", hash = "sha256:c268d54a9b5fa23f619d60eda0453d9c9fcf363c314e42d2f00c2ba3f3e3900c"},
-    {file = "sirmordred-1.2.15rc1.tar.gz", hash = "sha256:e999ac29e28ec40ac828b874bce0271b1fd44ed6bff2b10b2149eb810be1ea97"},
+    {file = "sirmordred-1.2.15-py3-none-any.whl", hash = "sha256:5a5f8241b72f6e6e2d4abe1ab3dc275bc1e546eed7d29a7541302abf1aca1756"},
+    {file = "sirmordred-1.2.15.tar.gz", hash = "sha256:ecf69f940f140f89e2544baa3ce7b5e2ded7626e22219f6c13753da418f313d3"},
 ]
 
 [package.dependencies]
@@ -3033,14 +3033,14 @@ files = [
 
 [[package]]
 name = "sortinghat"
-version = "1.17.0rc1"
+version = "1.17.0"
 description = "A tool to manage identities."
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "sortinghat-1.17.0rc1-py3-none-any.whl", hash = "sha256:9cbbad54a9914af523da9918cc42b054fd5bfccc7e9e65e114ba08d147c02543"},
-    {file = "sortinghat-1.17.0rc1.tar.gz", hash = "sha256:2afe8ff65901e64078bd247c24744db2e2a75998129b07a2a3563c58be0c8a9b"},
+    {file = "sortinghat-1.17.0-py3-none-any.whl", hash = "sha256:a4eadb9dc8fdd0604656d075f959891f74e0e0f4489724871871b266317f1c07"},
+    {file = "sortinghat-1.17.0.tar.gz", hash = "sha256:cced48bb6dffa0a572402df8fe292ea9f2d168870a636706485855fa577e0544"},
 ]
 
 [package.dependencies]
@@ -3391,4 +3391,4 @@ dev = ["pytest", "setuptools"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "ad9f5638b572d279de820f6e791b54cfa09038f957e4f742e7b0ac8a7d1cf0c6"
+content-hash = "86918fa831e4dda3971395a68665799e2e44f351c79e3088b3f10a9b3ef72e60"

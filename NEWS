@@ -1,5 +1,146 @@
 # Releases
 
+## GrimoireLab 1.24.0 - (2026-12-29)
+
+**New components:**
+
+* kidash 1.1.13
+* sortinghat 1.17.0
+* perceval 1.7.0
+* perceval-opnfv 1.1.13
+* graal 1.2.14
+* grimoire-elk 1.8.5
+
+The following list describes the changes by component:
+
+### kidash
+
+**Dependencies updateds:**
+
+ * Drop Python 3.10 support\
+   Python 3.10 reached its end of life in October 2026, which means it
+   won't receive new updates or patches to fix security issues. So, this
+   package only works with Python >= 3.11 from now on.
+
+### sortinghat
+
+**Bug fixes:**
+
+ * Organizations with short names not found when affiliating (#957)\
+   The organization selector only showed the first 10 organizations whose
+   name, domains or aliases included the search, ordered by name.
+   Organizations with a short name that is part of many others, like
+   "ING", could not be selected, and the selector offered to create them
+   again. If the search doesn't return an exact match, the selector now
+   looks for an organization with that name or alias and lists it first.
+
+**Dependencies updateds:**
+
+ * Drop Python 3.10 support\
+   Python 3.10 reached its end of life in October 2026, which means it
+   won't receive new updates or patches to fix security issues. So, this
+   package only works with Python >= 3.11 from now on.
+
+**Others:**
+
+ * Type hints for errors, utils and client modules\
+   Added type annotations to the modules that don't depend on the
+   database: core errors and aux helpers, the UUID utilities, the CLI
+   helpers and the GraphQL client. This is the first step towards typing
+   SortingHat (chaoss/grimoirelab#894). The behaviour of the code doesn't
+   change.
+
+### perceval
+
+**New features:**
+
+ * Credentials from secrets managers when used as a library\
+   `BackendItemsGenerator` and `fetch` accept a credential manager and
+   the name of a secret. The credentials stored in that secret are
+   retrieved before the backend is initialized, so applications that use
+   Perceval as a library don't need to handle them.
+ * Track commits removed from Git repositories\
+   Git backend can report commits that are no longer reachable from any
+   branch or tag of the repository, for example, after a force-push or
+   after deleting a branch or a tag. Use the parameter `track_removed`
+   (`--track-removed` in the command line) together with `latest_items`
+   to enable it. Removed commits are returned as items of the category
+   `removed_commit`, with the commit hash as the only data. They are
+   returned in a batch, before the newest commits, sorted from the oldest
+   to the newest. Each removed commit is reported only once. The fetch
+   summary includes a new counter for these items, and they are part of
+   the total of items; they don't update any other field of the summary,
+   so they are not taken into account to resume the fetch process.
+ * Secrets manager arguments generated from the toolkit\
+   The command line arguments of each secrets manager are generated from
+   the credential managers available in `grimoirelab-toolkit`, so new
+   managers can be used without changes in Perceval. The existing
+   arguments and environment variables don't change. The new argument
+   `--vault-mount-point` sets the path where the KV secrets engine is
+   mounted in HashiCorp Vault or OpenBao. Applications that use Perceval
+   as a library can create the managers by their name with
+   `create_credential_manager` from `grimoirelab-toolkit`.
+
+**Bug fixes:**
+
+ * Offsets in the summary log\
+   The summary written to the log at the end of a fetch showed the
+   minimum offset as the maximum one, and the lines of the minimum,
+   maximum and last offsets were printed on the same line.
+ * API tokens from secrets managers\
+   API tokens retrieved from a secrets manager were always passed to the
+   backends as a list. Only GitHub and GitHubQL accept a list of tokens,
+   so backends like GitLab, Gitter, Jenkins or Confluence failed to
+   authenticate. Now, tokens are only converted into a list for backends
+   that accept a pool of tokens. For these backends, several tokens can
+   be stored in the secret separated by commas or new lines. Empty
+   credentials in the secret produce an error instead of running the
+   backend without authentication.
+ * Zero offsets in the summary log\
+   Offsets equal to zero where shown as `-` in the summary written to the
+   log, as if there were no offset.
+
+**Dependencies updateds:**
+
+ * Python minimum version updated\
+   Python 3.10 reached its end of life in October 2026. Python 3.11 is
+   the minimum version required by the project.
+
+### perceval-opnfv
+
+**Dependencies updateds:**
+
+ * Drop Python 3.10 support\
+   Python 3.10 reached its end of life in October 2026, which means it
+   won't receive new updates or patches to fix security issues. So, this
+   package only works with Python >= 3.11 from now on.
+
+### graal
+
+**Dependencies updateds:**
+
+ * Drop Python 3.10 support\
+   Python 3.10 reached its end of life in October 2026, which means it
+   won't receive new updates or patches to fix security issues. So, this
+   package only works with Python >= 3.11 from now on.
+
+### grimoire-elk
+
+**Bug fixes:**
+
+ * Branch names stored without quotes (#1176)\
+   The git branches study stored the names in the `branches` field
+   wrapped in single quotes (e.g. `'main'`). They are now stored as they
+   are. Existing indexes are updated the next time the study runs.
+
+**Dependencies updateds:**
+
+ * Drop Python 3.10 support\
+   Python 3.10 reached its end of life in October 2026, which means it
+   won't receive new updates or patches to fix security issues. So, this
+   package only works with Python >= 3.11 from now on.
+
+
 ## GrimoireLab 1.23.0 - (2026-10-28)
 
 **New components:**
